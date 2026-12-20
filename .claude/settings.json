@@ -5,8 +5,8 @@
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
-      "Bash(docker compose exec -T * bundle exec rspec:*)",
-      "Bash(docker compose exec -T * bundle exec rubocop:*)"
+      "Bash(docker compose -f .devcontainer/compose.yaml exec -T rails-app bundle exec rspec:*)",
+      "Bash(docker compose -f .devcontainer/compose.yaml exec -T rails-app bundle exec rubocop:*)"
     ],
     "deny": [
       "Read(./.env)",
@@ -35,7 +35,11 @@
       "Bash(docker inspect:*)",
       "Bash(docker compose exec * env*)",
       "Bash(docker compose exec * printenv*)",
-      "Bash(docker compose exec * rails credentials*)"
+      "Bash(docker compose exec * rails credentials*)",
+      "Bash(docker compose -f .devcontainer/compose.yaml config:*)",
+      "Bash(docker compose -f .devcontainer/compose.yaml exec * env*)",
+      "Bash(docker compose -f .devcontainer/compose.yaml exec * printenv*)",
+      "Bash(docker compose -f .devcontainer/compose.yaml exec * rails credentials*)"
     ]
   },
   "sandbox": {
