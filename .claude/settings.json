@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(docker compose exec -T * bundle exec rspec:*)",
+      "Bash(docker compose exec -T * bundle exec rubocop:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(/config/master.key)",
+      "Read(/config/credentials/*.key)",
+      "Read(/config/secrets.yml)",
+      "Read(/config/certs/**)",
+      "Read(./*.pem)",
+      "Read(./*.key)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(/config/master.key)",
+      "Edit(/config/credentials/*.key)",
+      "Edit(/config/secrets.yml)",
+      "Edit(/config/certs/**)",
+      "Edit(./*.pem)",
+      "Edit(./*.key)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -f *)",
+      "Bash(docker compose config:*)",
+      "Bash(docker-compose config:*)",
+      "Bash(docker inspect:*)",
+      "Bash(docker compose exec * env*)",
+      "Bash(docker compose exec * printenv*)",
+      "Bash(docker compose exec * rails credentials*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "docker-compose *",
+      "docker *"
+    ],
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "./.env",
+        "~/.config/gh",
+        "~/.docker/config.json"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "rubygems.org",
+        "index.rubygems.org"
+      ]
+    }
+  }
+}
